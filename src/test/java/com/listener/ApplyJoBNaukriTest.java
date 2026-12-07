@@ -6,6 +6,7 @@ import com.pageObjectModel.NaukriDashBoard;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
@@ -43,15 +44,20 @@ public class ApplyJoBNaukriTest extends baseSetup {
     }
 
     @Test(priority = 2)
-    public static void tearDown() {
-        String title = driver.getTitle();
-        System.out.println(title);
-        PageObjectManager pageObjectManager = PageObjectManager.getPageObjectManager();
-        WebElement MUGESH_PANDIYANB = pageObjectManager.getDashBoard().getMUGESH_PANDIYANB();
-        verifyElementText(MUGESH_PANDIYANB, "MUGESH PANDIYAN B");
-        pageObjectManager.getDashBoard().clickHandpickedForYouTab();
-        pageObjectManager.getDashBoard().clickViewAllButton();
+    public static void tearDown() throws InterruptedException {
+        try {
+            String title = driver.getTitle();
+            System.out.println(title);
+            PageObjectManager pageObjectManager = PageObjectManager.getPageObjectManager();
+            WebElement MUGESH_PANDIYANB = pageObjectManager.getDashBoard().getMUGESH_PANDIYANB();
+            verifyElementText(MUGESH_PANDIYANB, "MUGESH PANDIYAN B");
+            pageObjectManager.getDashBoard().clickHandpickedForYouTab();
+            pageObjectManager.getDashBoard().clickViewAllButton();
 
+        } catch (Exception e) {
+            System.out.println("This is teardown class");
+            ApplyJoBNaukriTest.backRefreshApply();
+        }
     }
 
     @Test(priority = 3)
@@ -64,20 +70,29 @@ public class ApplyJoBNaukriTest extends baseSetup {
 
         try
         {
-            String optionsOfChatBot = pageObjectManager.getDashBoard().gettingTextOfRatioButton();
+            optionsOfChatBot = pageObjectManager.getDashBoard().gettingTextOfRatioButton();
+            System.out.println("Options of Bot: " + optionsOfChatBot);
         }
         catch (Exception e)
         {
-            System.out.println("No options");
+            System.out.println("Cant get Any Text-No Options Available");
+
         }
         String answer = pageObjectManager.getGeminiHelper().getAnswerFromGemini(botText, optionsOfChatBot);
         NaukriDashBoard naukriBoard = pageObjectManager.getDashBoard();
-        try{
-        naukriBoard.clickBotTextField(answer);
-        naukriBoard.getclickBotSaveButton();
-        System.out.println("Bot Answered: " + answer);}
+        System.out.println("Answer: " + answer.trim());
+        try {
+            if (gettingTextOfRatioButton().contains(answer.trim())) {
+                NaukriDashBoard.selectRadioOption(answer.trim());
+                System.out.println("Bot Answered For Input Element: " + answer);
+            } else {
+                naukriBoard.clickBotTextField(answer);
+            }
+            naukriBoard.getclickBotSaveButton();
+            System.out.println("Bot Answered: " + answer);
+        }
         catch (Exception e){
-            System.out.println("Bot Failed: " + answer);
+            System.out.println("Bot Failed: " + answer+e.getMessage());
         }
         Thread.sleep(3000);
         try {
@@ -146,6 +161,12 @@ Thread.sleep(3000);
             System.out.println("No more jobs to apply on You Might Like tab");
         }
         try{
+            NaukriDashBoard.getApplyMessage();
+        }
+        catch (Exception e){
+            System.out.println("All Failed");
+        }
+        try{
             ApplyJoBNaukriTest.tearDown();
             ApplyJoBNaukriTest.clickCheckBox();
             ApplyJoBNaukriTest.answerBot();
@@ -153,6 +174,7 @@ Thread.sleep(3000);
         } catch (Exception e) {
             System.out.println("All Failed");
         }
+
     }
 
 

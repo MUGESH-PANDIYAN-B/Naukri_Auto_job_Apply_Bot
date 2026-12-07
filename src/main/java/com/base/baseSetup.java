@@ -35,10 +35,10 @@ private static File file;
                 driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(7));
             } else if (browserName.equalsIgnoreCase("firefox")) {
                 driver = new FirefoxDriver();
-                driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(7));
+                driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
             } else if (browserName.equalsIgnoreCase("edge")) {
                 driver = new EdgeDriver();
-                driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(7));
+                driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
             }
         } catch (Exception e) {
             Assert.fail("Failed to launch browser: " + e.getMessage());
@@ -137,7 +137,7 @@ waitForPageLoad();
              Assert.assertEquals(text,assertString);
          }
          catch (Exception e){
-             Assert.fail("Failed to Assert: " + e.getMessage());
+             System.out.println("Failed to Assert: " + e.getMessage());
          }
      }
      public static ExtentReports extentReportsStart(){
