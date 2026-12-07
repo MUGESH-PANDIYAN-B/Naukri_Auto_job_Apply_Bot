@@ -32,7 +32,7 @@ private static File file;
             if (browserName.equalsIgnoreCase("chrome")) {
                 driver = new ChromeDriver();
                 System.out.println("Browser Started");
-                driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
+                driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(7));
             } else if (browserName.equalsIgnoreCase("firefox")) {
                 driver = new FirefoxDriver();
                 driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
